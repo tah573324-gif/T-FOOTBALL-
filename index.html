@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T FOOTBALL</title>
+<style>
+body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center}
+header{background:#171717;padding:25px;color:gold;font-size:30px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px}
+button{background:#242424;color:gold;border:1px solid gold;padding:13px;border-radius:10px}
+main{padding:20px}
+.card{background:#191919;border:1px solid #b99532;border-radius:15px;padding:20px;margin:15px 0}
+h2{color:gold}
+</style>
+</head>
+<body>
+<header>⚽ T FOOTBALL</header>
+<nav>
+<button onclick="show('home')">خانه</button>
+<button onclick="show('league')">لیگ ها</button>
+<button onclick="show('news')">اخبار</button>
+<button onclick="show('team')">ترکیب تیم</button>
+</nav>
+<main id="content">
+<div class="card">
+<h2>به T FOOTBALL خوش آمدید</h2>
+به دنیای فوتبال خوش آمدید!
+</div>
+</main>
+<script>
+function show(page){
+let data={
+home:'به T FOOTBALL خوش آمدید ⚽',
+league:'لیگ قهرمانان اروپا 🏆',
+news:'اخبار فوتبال 📰',
+team:'ترکیب تیم دلخواه ⚽'
+};
+document.getElementById('content').innerHTML='<div class="card"><h2>'+data[page]+'</h2></div>';
+}
+</script>
+</body>
+</html>
