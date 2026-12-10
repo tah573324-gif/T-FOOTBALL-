@@ -1,43 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T FOOTBALL</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>T-FOOTBALL</title>
 <style>
-body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center}
-header{background:#171717;padding:25px;color:gold;font-size:30px;font-weight:bold}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px}
-button{background:#242424;color:gold;border:1px solid gold;padding:13px;border-radius:10px}
-main{padding:20px}
-.card{background:#191919;border:1px solid #b99532;border-radius:15px;padding:20px;margin:15px 0}
-h2{color:gold}
+:root{--gold:#e4bd55;--bg:#101010;--panel:#1b1b1b;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(135deg,#242016,#101010);border-bottom:1px solid #55451e}
+h1{margin:0;color:var(--gold);font-size:29px;letter-spacing:1px}header p{color:#ccc;margin:8px 0 0;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#151515;position:sticky;top:0}
+nav button,.action{border:1px solid #514321;background:#24211a;color:var(--gold);padding:11px 14px;border-radius:10px;font-weight:bold;white-space:nowrap}
+nav button.active,.action{background:var(--gold);color:#17130a}
+main{padding:16px;max-width:760px;margin:auto}.section{display:none}.section.active{display:block}
+.card{background:var(--panel);border:1px solid #333;border-radius:14px;padding:16px;margin:12px 0}
+h2{font-size:19px;color:var(--gold);margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 6px;border-bottom:1px solid #383838;text-align:center}th{color:var(--gold)}
+input,select{width:100%;background:#101010;color:white;border:1px solid #555;border-radius:9px;padding:12px;margin:5px 0 12px}
+label{font-size:13px;color:#ddd}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #333}
+footer{text-align:center;color:#777;padding:24px;font-size:12px}
 </style>
 </head>
 <body>
-<header>⚽ T FOOTBALL</header>
+<header><h1>T-FOOTBALL</h1><p>مرجع فوتبالی تو | اخبار، لیگ‌ها و ترکیب تیم دلخواه</p></header>
 <nav>
-<button onclick="show('home')">خانه</button>
-<button onclick="show('league')">لیگ ها</button>
-<button onclick="show('news')">اخبار</button>
-<button onclick="show('team')">ترکیب تیم</button>
+<button class="active" data-tab="home">خانه</button>
+<button data-tab="leagues">جدول لیگ‌ها</button>
+<button data-tab="news">اخبار</button>
+<button data-tab="builder">ترکیب‌ساز</button>
 </nav>
-<main id="content">
-<div class="card">
-<h2>به T FOOTBALL خوش آمدید</h2>
-به دنیای فوتبال خوش آمدید!
+<main>
+<section id="home" class="section active">
+<div class="card"><h2>به T-FOOTBALL خوش آمدی</h2><p>همه‌چیز درباره فوتبال در یک جا؛ با ظاهر مشکی و طلایی.</p><p class="muted">این نسخه، نمونه اولیه آفلاین است. برای نمایش اخبار و جدول‌های زنده باید بعداً منبع داده معتبر به برنامه وصل شود.</p></div>
+<div class="card"><h2>بخش‌های برنامه</h2><div class="player"><span>🏆 جدول لیگ‌ها</span><b>رتبه و امتیاز</b></div><div class="player"><span>📰 اخبار فوتبال</span><b>بخش اخبار</b></div><div class="player"><span>👕 ترکیب‌ساز</span><b>تیم دلخواه</b></div></div>
+</section>
+<section id="leagues" class="section">
+<div class="card"><h2>لیگ قهرمانان اروپا</h2><p class="muted">جدول نمونه برای طراحی؛ امتیازها زنده نیستند.</p>
+<table><thead><tr><th>رتبه</th><th>تیم</th><th>بازی</th><th>امتیاز</th></tr></thead><tbody>
+<tr><td>۱</td><td>رئال مادرید</td><td>۶</td><td>۱۵</td></tr><tr><td>۲</td><td>منچسترسیتی</td><td>۶</td><td>۱۴</td></tr><tr><td>۳</td><td>بایرن مونیخ</td><td>۶</td><td>۱۳</td></tr><tr><td>۴</td><td>پاری‌سن‌ژرمن</td><td>۶</td><td>۱۲</td></tr>
+</tbody></table></div>
+</section>
+<section id="news" class="section">
+<div class="card"><h2>اخبار فوتبال</h2><p>هنوز خبری بارگذاری نشده است.</p><p class="muted">برای دریافت خبرهای واقعی و به‌روز، در مرحله بعد سرویس اخبار به برنامه متصل می‌شود.</p></div>
+</section>
+<section id="builder" class="section">
+<div class="card"><h2>ترکیب‌ساز تیم دلخواه</h2>
+<label for="team">نام تیم</label><input id="team" placeholder="مثلاً T-FOOTBALL FC">
+<div class="grid"><div><label for="formation">آرایش</label><select id="formation"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>3-5-2</option></select></div><div><label for="captain">کاپیتان</label><input id="captain" placeholder="نام بازیکن"></div></div>
+<label for="players">بازیکنان (هر بازیکن در یک خط)</label><textarea id="players" rows="7" style="width:100%;background:#101010;color:white;border:1px solid #555;border-radius:9px;padding:12px" placeholder="مثلاً&#10;کورتوا&#10;رودیگر&#10;والورده&#10;امباپه"></textarea>
+<button class="action" id="save">نمایش ترکیب</button><div id="result" class="muted" style="margin-top:14px"></div>
 </div>
+</section>
 </main>
+<footer>© T-FOOTBALL — نسخه اولیه</footer>
 <script>
-function show(page){
-let data={
-home:'به T FOOTBALL خوش آمدید ⚽',
-league:'لیگ قهرمانان اروپا 🏆',
-news:'اخبار فوتبال 📰',
-team:'ترکیب تیم دلخواه ⚽'
-};
-document.getElementById('content').innerHTML='<div class="card"><h2>'+data[page]+'</h2></div>';
-}
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');
+}));
+document.getElementById('save').addEventListener('click',()=>{
+ const team=document.getElementById('team').value.trim()||'تیم من';
+ const formation=document.getElementById('formation').value;
+ const captain=document.getElementById('captain').value.trim()||'مشخص نشده';
+ const players=document.getElementById('players').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ document.getElementById('result').innerHTML='<b style="color:#e4bd55">'+team+'</b><br>آرایش: '+formation+'<br>کاپیتان: '+captain+'<br>تعداد بازیکنان: '+players.length+'<br>'+players.map((p,i)=>(i+1)+'. '+p).join('<br>');
+});
 </script>
-</body>
-</html>
+</body></html>
